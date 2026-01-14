@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Paul de La Celle</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --text-color: #333;
+            --light-text: #666;
+            --bg-color: #f9f9fa;
+            --sidebar-bg: #2c3e50;
+            --sidebar-text: #ecf0f1;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* A4 Container */
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+        }
+
+        /* Sidebar (Left) */
+        aside {
+            background-color: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 40px 30px;
+        }
+
+        aside h1 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 5px;
+            margin-top: 0;
+        }
+
+        aside h2 {
+            font-size: 16px;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            margin-bottom: 40px;
+            font-size: 13px;
+        }
+
+        .contact-item {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            word-break: break-all;
+        }
+
+        .contact-item a {
+            color: var(--sidebar-text);
+            text-decoration: none;
+        }
+
+        .skills-section {
+            margin-bottom: 25px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            display: inline-block;
+            /* Trick to force block cohesion in some engines */
+            width: 100%;
+        }
+
+        .skills-section h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #bdc3c7;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        .skill-category {
+            margin-bottom: 15px;
+        }
+
+        .skill-category-title {
+            font-size: 12px;
+            font-weight: bold;
+            color: #bdc3c7;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+            margin-right: 4px;
+            font-size: 12px;
+        }
+
+        /* Main Content (Right) */
+        main {
+            padding: 40px 40px;
+            background-color: white;
+        }
+
+        main h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 3px solid #eee;
+            break-inside: avoid;
+            /* Prevent cutting items in half */
+            page-break-inside: avoid;
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+        }
+
+        .job-title {
+            font-weight: 700;
+            font-size: 16px;
+            color: #2c3e50;
+        }
+
+        .company {
+            font-weight: 500;
+            color: var(--accent-color);
+        }
+
+        .date {
+            font-size: 12px;
+            color: var(--light-text);
+            white-space: nowrap;
+        }
+
+        .experience-desc {
+            font-size: 13px;
+            color: #444;
+        }
+
+        .experience-desc ul {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        .experience-desc li {
+            margin-bottom: 3px;
+        }
+
+        .tech-stack {
+            font-size: 11px;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-left: 5px;
+        }
+
+        /* Print Media Query */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                box-shadow: none;
+                margin: 0;
+                width: 100%;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+        <!-- Sidebar -->
+        <aside>
+            <h1 style="margin-top: 0;">Paul de La Celle</h1>
+            <h2>DevOps Engineer</h2>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span> <a href="mailto:paul.delacelle@gmail.com">paul.delacelle@gmail.com</a>
+                </div>
+
+                <div class="contact-item">
+                    <span>📍</span> <span>Paris, France</span>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3>Skills</h3>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Cloud Architecture & DevOps</div>
+                    <div class="skill-tag">Azure (IaaS/PaaS)</div>
+                    <div class="skill-tag">Azure Container Apps (ACA)</div>
+                    <div class="skill-tag">Pulumi (IaC)</div>
+                    <div class="skill-tag">Docker</div>
+                    <div class="skill-tag">Azure DevOps</div>
+                    <div class="skill-tag">CI/CD Pipelines</div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Systems & Operations</div>
+                    <div class="skill-tag">Windows Server</div>
+                    <div class="skill-tag">PowerShell</div>
+                    <div class="skill-tag">Ansible</div>
+                    <div class="skill-tag">Azure Front Door</div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Software Engineering</div>
+                    <div class="skill-tag">C# / .NET Core</div>
+                    <div class="skill-tag">Solid Architecture</div>
+                    <div class="skill-tag">Design Patterns</div>
+                    <div class="skill-tag">Microservices</div>
+                    <div class="skill-tag">REST APIs</div>
+                </div>
+            </div>
+
+            <div class="skills-section">
+                <h3>Languages</h3>
+                <div class="skill-tag">French (Native)</div>
+                <div class="skill-tag">English (Fluent)</div>
+            </div>
+
+            <div class="skills-section">
+                <h3>Interests</h3>
+                <div class="skill-tag">Trekking & Cycling (2 months exploration in Norway)</div>
+                <div class="skill-tag">Racket Sports</div>
+                <div class="skill-tag">Diving / Motorcycling</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main>
+            <section>
+                <h3>Profile</h3>
+                <p style="font-size: 13px; margin-bottom: 20px; color: #444;">
+                    10+ years of experience in software engineering, with a strong evolution from development to Cloud
+                    Architecture and DevOps leadership.
+                    Specialized in designing scalable SaaS platforms on Azure and leading technical teams to build
+                    robust, automated infrastructure.
+                    Passionate about empowering R&D teams with efficient tooling and industrializing production
+                    lifecycles.
+                </p>
+            </section>
+
+            <section>
+                <h3>Professional Experience</h3>
+
+                <div class="experience-item">
+                    <!-- Grouped Company Header -->
+                    <div style="margin-bottom: 15px;">
+                        <span class="company" style="font-size: 1.1em; font-weight: bold;">Sinequa (ChapsVision
+                            Group)</span>
+                        <span style="font-size: 0.9em; color: #777; margin-left:10px;">Paris, France</span>
+                    </div>
+
+                    <!-- Role 1: Tech Lead -->
+                    <div style="margin-bottom: 20px; padding-left: 0;">
+                        <div class="experience-header">
+                            <span class="job-title" style="font-size: 15px;">Technical Lead - Cloud Operations</span>
+                            <span class="date">Oct 2022 - Present</span>
+                        </div>
+                        <div class="experience-desc">
+                            <ul>
+                                <li><strong>Cloud SaaS Strategy (Build & Run):</strong> Designed and built the SaaS
+                                    Cloud offer from scratch, overseeing the entire lifecycle from architecture to
+                                    production operations. <span class="tech-stack">(Pulumi, Azure, Windows
+                                        Server)</span></li>
+                                <li><strong>Monitoring & Operations:</strong> Implemented comprehensive monitoring
+                                    solutions to ensure platform reliability and managed daily operations at scale.</li>
+                                <li><strong>Team Leadership:</strong> Technical coaching of the DevOps/SRE team (~10
+                                    people), defining development standards, and leading technical rituals.</li>
+                                <li><strong>Software Engineering:</strong> Architected and developed robust internal
+                                    tools (100k+ LOC, Solid Architecture) to automate deployment and management. <span
+                                        class="tech-stack">(C#, .NET, PowerShell)</span></li>
+                                <li><strong>Security Implementation:</strong> Applied security best practices (SSL/TLS
+                                    management, Azure Front Door configuration) in coordination with the dedicated
+                                    Security team.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: DevOps Engineer -->
+                    <div style="padding-left: 0;">
+                        <div class="experience-header">
+                            <span class="job-title" style="font-size: 15px;">DevOps Engineer</span>
+                            <span class="date">Nov 2021 - Oct 2022</span>
+                        </div>
+                        <div class="experience-desc">
+                            <ul>
+                                <li><strong>CI/CD & Automation:</strong> Developed complex pipelines to drastically
+                                    reduce software lifecycle and industrialize deployments. <span
+                                        class="tech-stack">(Azure DevOps)</span></li>
+                                <li><strong>Tooling:</strong> Created custom tools to support R&D teams and streamline
+                                    development workflows.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <!-- Grouped Company Header -->
+                    <div style="margin-bottom: 15px;">
+                        <span class="company" style="font-size: 1.1em; font-weight: bold;">Mantu</span>
+                    </div>
+
+                    <!-- Role 1: DevOps Engineer (Vietnam) -->
+                    <div style="margin-bottom: 20px; padding-left: 0;">
+                        <div class="experience-header">
+                            <span class="job-title" style="font-size: 15px;">DevOps Engineer</span>
+                            <span class="date">June 2019 - 2021</span>
+                        </div>
+                        <div class="experience-desc">
+                            Ho Chi Minh City, Vietnam
+                            <ul>
+                                <li>Develop and maintain CI/CD pipelines, reducing dev lifecycle from weeks to < 1 day.
+                                        <span class="tech-stack">(Azure DevOps Server)</span></li>
+                                <li>Developed an application to administrate pipelines, endpoints, policies, and
+                                    permissions. <span class="tech-stack">(C#, ASP.NET Core, JS)</span></li>
+                                <li>Implemented Azure DevOps extensions for metadata visualization. <span
+                                        class="tech-stack">(PowerShell, TS)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Role 2: Software Engineer (Austria) -->
+                    <div style="padding-left: 0;">
+                        <div class="experience-header">
+                            <span class="job-title" style="font-size: 15px;">Software Engineer</span>
+                            <span class="date">Dec 2017 - June 2019</span>
+                        </div>
+                        <div class="experience-desc">
+                            Vienna, Austria
+                            <ul>
+                                <li>Automated employee provisioning services (ERP, Outlook, S4B access). <span
+                                        class="tech-stack">(C#, .NET, AD)</span></li>
+                                <li>Redesigned provisioning app with distributed architecture. <span
+                                        class="tech-stack">(Windows Services, RabbitMQ)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="job-title">Apprentice Software Engineer</span> - <span
+                                class="company">Thales</span>
+                        </div>
+                        <span class="date">Sept 2014 - Sept 2017</span>
+                    </div>
+                    <div class="experience-desc">
+                        Cholet, France
+                        <ul>
+                            <li>Backend app for tactical radio message broadcasting with NACK. <span
+                                    class="tech-stack">(C++, NORM)</span></li>
+                            <li>Android app for voice synthesis demo. <span class="tech-stack">(Java)</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <span class="job-title">Apprentice Automation Dev</span> - <span class="company">Wago</span>
+                        </div>
+                        <span class="date">Sept 2013 - Sept 2014</span>
+                    </div>
+                    <div class="experience-desc">
+                        Roissy, France
+                        <ul>
+                            <li>Automatic lighting network deployment & industrial automation. <span
+                                    class="tech-stack">(DALI, Enocean, Structured Text)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h3>Education</h3>
+                <div class="experience-item" style="border: none;">
+                    <div class="experience-header">
+                        <span class="job-title">Master in Information Technology</span>
+                        <span class="date">2014 - 2017</span>
+                    </div>
+                    <div class="experience-desc">IMT Atlantique (Telecom Bretagne)</div>
+                </div>
+                <div class="experience-item" style="border: none;">
+                    <div class="experience-header">
+                        <span class="job-title">DUT Informatique Industrielle & Électronique</span>
+                        <span class="date">2012 - 2014</span>
+                    </div>
+                    <div class="experience-desc">IUT Cachan</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
